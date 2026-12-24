@@ -5,7 +5,7 @@ from pydantic import BaseModel, EmailStr, Field
 class UserRegister(BaseModel):
     name: str = Field(..., min_length=2, max_length=100, example="Ramesh Kumar")
     email: EmailStr = Field(..., example="ramesh@example.com")
-    password: str = Field(..., min_length=6, max_length=100, example="secret123")
+    password: str = Field(..., min_length=8, max_length=72, example="secret123")
 
 
 class UserLogin(BaseModel):

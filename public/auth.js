@@ -24,16 +24,15 @@ const AUTH_I18N = {
     phc_label: "Rural Health Helpline: 104",
     login_eyebrow: "Patient Portal Access",
     login_title: "Welcome back",
-    login_sub: "Enter your 10-digit mobile number to open your health card, active reminders, and OPD appointments.",
+    login_sub: "Enter your 10-digit mobile number and password to open your health card, active reminders, and OPD appointments.",
     lbl_phone: "Registered Mobile Number",
+    lbl_password: "Password",
     btn_login: "Sign In to Dashboard",
-    demo_hint: "Evaluating the project?",
-    btn_demo_fill: "Fill Demo Patient",
     new_patient_q: "New to IndicHealth AI?",
     link_create_account: "Create patient account",
     signup_eyebrow: "Quick 10-Second Registration",
     signup_title: "Create your account",
-    signup_sub: "Register with your name and mobile number—no complicated passwords or email addresses required.",
+    signup_sub: "Register with your name, mobile number and a password of at least 8 characters.",
     lbl_name: "Patient Full Name",
     btn_signup: "Create Account & Continue",
     already_patient_q: "Already registered?",
@@ -51,16 +50,15 @@ const AUTH_I18N = {
     phc_label: "ସ୍ୱାସ୍ଥ୍ୟ ହେଲ୍ପଲାଇନ୍: ୧୦୪",
     login_eyebrow: "ରୋଗୀ ଲଗଇନ୍ ପୋର୍ଟାଲ୍",
     login_title: "ପୁଣି ସ୍ୱାଗତ",
-    login_sub: "ଆପଣଙ୍କର ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ, ଔଷଧ ରିମାଇଣ୍ଡର୍ ଓ ଡାକ୍ତର ଆପଏଣ୍ଟମେଣ୍ଟ ଦେଖିବାକୁ ୧୦-ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ଦିଅନ୍ତୁ |",
+    login_sub: "ଆପଣଙ୍କର ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ, ଔଷଧ ରିମାଇଣ୍ଡର୍ ଓ ଡାକ୍ତର ଆପଏଣ୍ଟମେଣ୍ଟ ଦେଖିବାକୁ ୧୦-ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ଓ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ |",
     lbl_phone: "ମୋବାଇଲ୍ ନମ୍ବର (୧୦ ଅଙ୍କ)",
+    lbl_password: "ପାସୱାର୍ଡ",
     btn_login: "ଡ୍ୟାସବୋର୍ଡରେ ପ୍ରବେଶ କରନ୍ତୁ",
-    demo_hint: "ପ୍ରୋଜେକ୍ଟ ଡେମୋ ଦେখୁଛନ୍ତି କି?",
-    btn_demo_fill: "ଡେମୋ ନମ୍ବର ଭରନ୍ତୁ",
     new_patient_q: "IndicHealth AI ରେ ନୂଆ କି?",
     link_create_account: "ନୂଆ ଆକାଉଣ୍ଟ ଖୋଲନ୍ତୁ",
     signup_eyebrow: "୧୦ ସେକେଣ୍ଡରେ ସହଜ ପଞ୍ଜୀକରଣ",
     signup_title: "ନୂଆ ଆକାଉଣ୍ଟ ଖୋଲନ୍ତୁ",
-    signup_sub: "କେବଳ ଆପଣଙ୍କର ନାମ ଓ ମୋବାଇଲ୍ ନମ୍ବର ଦେଇ ପଞ୍ଜୀକରଣ କରନ୍ତୁ |",
+    signup_sub: "ଆପଣଙ୍କର ନାମ, ମୋବାଇଲ୍ ନମ୍ବର ଓ ପାସୱାର୍ଡ ଦେଇ ପଞ୍ଜୀକରଣ କରନ୍ତୁ |",
     lbl_name: "ରୋଗୀଙ୍କର ସମ୍ପୂର୍ଣ୍ଣ ନାମ",
     btn_signup: "ଆକାଉଣ୍ଟ ଖୋଲନ୍ତୁ ଓ ଆଗକୁ ବଢନ୍ତୁ",
     already_patient_q: "ପୂର୍ବରୁ ଆକାଉଣ୍ଟ ଅଛି କି?",
@@ -78,16 +76,15 @@ const AUTH_I18N = {
     phc_label: "ग्रामीण स्वास्थ्य हेल्पलाइन: 104",
     login_eyebrow: "मरीज पोर्टल लॉगिन",
     login_title: "पुनः स्वागत है",
-    login_sub: "अपना स्वास्थ्य कार्ड, दवा रिमाइंडर और ओपीडी अपॉइंटमेंट देखने के लिए 10-अंकीय मोबाइल नंबर दर्ज करें।",
+    login_sub: "अपना स्वास्थ्य कार्ड, दवा रिमाइंडर और ओपीडी अपॉइंटमेंट देखने के लिए 10-अंकीय मोबाइल नंबर और पासवर्ड दर्ज करें।",
     lbl_phone: "पंजीकृत मोबाइल नंबर",
+    lbl_password: "पासवर्ड",
     btn_login: "डैशबोर्ड में लॉग इन करें",
-    demo_hint: "प्रोजेक्ट डेमो जांच रहे हैं?",
-    btn_demo_fill: "डेमो मरीज भरें",
     new_patient_q: "IndicHealth AI पर नए हैं?",
     link_create_account: "नया खाता बनाएं",
     signup_eyebrow: "त्वरित 10-सेकंड पंजीकरण",
     signup_title: "अपना खाता बनाएं",
-    signup_sub: "केवल अपने नाम और मोबाइल नंबर के साथ पंजीकरण करें—किसी जटिल पासवर्ड की आवश्यकता नहीं है।",
+    signup_sub: "अपने नाम, मोबाइल नंबर और पासवर्ड के साथ पंजीकरण करें।",
     lbl_name: "मरीज का पूरा नाम",
     btn_signup: "खाता बनाएं और आगे बढ़ें",
     already_patient_q: "पहले से पंजीकृत हैं?",
@@ -105,16 +102,15 @@ const AUTH_I18N = {
     phc_label: "স্বাস্থ্য হেল্পলাইন: ১০৪",
     login_eyebrow: "রোগী পোর্টাল লগইন",
     login_title: "স্বাগতম",
-    login_sub: "আপনার স্বাস্থ্য কার্ড, ওষুধের রিমাইন্ডার এবং ওপিডি অ্যাপয়েন্টমেন্ট দেখতে ১০-সংখ্যার মোবাইল নম্বর দিন।",
+    login_sub: "আপনার স্বাস্থ্য কার্ড, ওষুধের রিমাইন্ডার এবং ওপিডি অ্যাপয়েন্টমেন্ট দেখতে ১০-সংখ্যার মোবাইল নম্বর ও পাসওয়ার্ড দিন।",
     lbl_phone: "নিবন্ধিত মোবাইল নম্বর",
+    lbl_password: "পাসওয়ার্ড",
     btn_login: "ড্যাশবোর্ডে প্রবেশ করুন",
-    demo_hint: "প্রজেক্ট ডেমো দেখছেন?",
-    btn_demo_fill: "ডেমো রোগী ভরুন",
     new_patient_q: "IndicHealth AI-তে নতুন?",
     link_create_account: "নতুন অ্যাকাউন্ট খুলুন",
     signup_eyebrow: "১০ সেকেন্ডে দ্রুত নিবন্ধন",
     signup_title: "আপনার অ্যাকাউন্ট তৈরি করুন",
-    signup_sub: "শুধুমাত্র আপনার নাম এবং মোবাইল নম্বর দিয়ে নিবন্ধন করুন।",
+    signup_sub: "আপনার নাম, মোবাইল নম্বর এবং পাসওয়ার্ড দিয়ে নিবন্ধন করুন।",
     lbl_name: "রোগীর পুরো নাম",
     btn_signup: "অ্যাকাউন্ট তৈরি করুন ও এগিয়ে যান",
     already_patient_q: "ইতিমধ্যে অ্যাকাউন্ট আছে?",
@@ -137,14 +133,6 @@ function setAuthLanguage(langCode) {
     if (dict[key]) el.textContent = dict[key];
   });
 }
-
-window.fillDemoLogin = function () {
-  const phoneInput = document.getElementById("login-phone");
-  if (phoneInput) {
-    phoneInput.value = "9876543210";
-    phoneInput.focus();
-  }
-};
 
 async function apiFetch(endpoint, method = "GET", body = null) {
   const headers = { "Content-Type": "application/json" };
@@ -215,7 +203,9 @@ if (signupForm) {
       return showError(errorBox, "Please enter a valid 10-digit mobile number.");
 
     const email = `${phone}@indichealth.ai`;
-    const password = `ih${phone}`;
+    const password = document.getElementById("signup-password").value;
+    if (password.length < 8)
+      return showError(errorBox, "Password must be at least 8 characters.");
 
     setLoading(submitBtn, "Creating account…", true);
     const registerRes = await apiFetch("/register", "POST", { name, email, password });
@@ -262,7 +252,7 @@ if (loginForm) {
       return showError(errorBox, "Please enter a valid 10-digit mobile number.");
 
     const email = `${phone}@indichealth.ai`;
-    const password = `ih${phone}`;
+    const password = document.getElementById("login-password").value;
 
     setLoading(submitBtn, "Signing in…", true);
     const res = await apiFetch("/login", "POST", { email, password });

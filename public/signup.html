@@ -71,7 +71,7 @@
       <div class="form-eyebrow" data-i18n="signup_eyebrow">Quick 10-Second Registration</div>
       <h2 class="auth-heading" data-i18n="signup_title">Create your account</h2>
       <p class="auth-subtext" data-i18n="signup_sub">
-        Register with your name and mobile number—no complicated passwords or email addresses required.
+        Register with your name, mobile number and a password of at least 8 characters.
       </p>
 
       <form id="signup-form" class="auth-form">
@@ -99,6 +99,21 @@
               placeholder="98765 43210"
               pattern="[0-9]{10}"
               maxlength="10"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="signup-password" data-i18n="lbl_password">Password</label>
+          <div class="phone-input-wrap">
+            <input
+              id="signup-password"
+              class="auth-input"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="72"
               required
             />
           </div>

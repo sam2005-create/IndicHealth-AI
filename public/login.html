@@ -71,7 +71,7 @@
       <div class="form-eyebrow" data-i18n="login_eyebrow">Patient Portal Access</div>
       <h2 class="auth-heading" data-i18n="login_title">Welcome back</h2>
       <p class="auth-subtext" data-i18n="login_sub">
-        Enter your 10-digit mobile number to open your health card, active reminders, and OPD appointments.
+        Enter your 10-digit mobile number and password to open your health card, active reminders, and OPD appointments.
       </p>
 
       <form id="login-form" class="auth-form">
@@ -93,17 +93,25 @@
           </div>
         </div>
 
+        <div class="field-group">
+          <label class="field-label" for="login-password" data-i18n="lbl_password">Password</label>
+          <div class="phone-input-wrap">
+            <input
+              id="login-password"
+              class="auth-input"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              maxlength="72"
+              required
+            />
+          </div>
+        </div>
+
         <button class="primary-button" type="submit" id="login-submit">
           <span data-i18n="btn_login">Sign In to Dashboard</span>
           <span>→</span>
         </button>
-
-        <div class="demo-quick-row">
-          <span class="demo-quick-text" data-i18n="demo_hint">Evaluating the project?</span>
-          <button type="button" class="demo-fill-btn" onclick="fillDemoLogin()" data-i18n="btn_demo_fill">
-            Fill Demo Patient
-          </button>
-        </div>
       </form>
 
       <p class="auth-footer">
