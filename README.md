@@ -1,76 +1,86 @@
-# AarogyaMitra Backend (FastAPI)
+# IndicHealth AI
 
-AI-Powered Multilingual Rural Healthcare Assistant - Modular Backend Service.
+A web health assistant for rural India. You ask a question by typing or speaking, in English, Hindi, Bengali or Odia, and it replies in the same language and can read the answer aloud.
 
-## Tech Stack
-* **Framework**: FastAPI (Python 3.10+)
-* **Database**: MySQL / SQLite fallback (SQLAlchemy ORM)
-* **Authentication**: JWT Bearer Tokens (`pyjwt` + `passlib[bcrypt]`)
-* **AI Integration**: Google Gemini API
-* **Documentation**: OpenAPI / Swagger UI (`/docs`)
+This is our final-year major project at KIIT (Electronics and Computer Science Engineering). It is a student prototype, not a medical device. The doctors and clinics in it are sample data, and it does not replace a doctor.
 
----
+![Dashboard](docs/dashboard.png)
 
-## 🚀 Quick Start Guide
+## What it does
 
-### 1. Setup Virtual Environment & Install Dependencies
+- **AI chat.** Your saved age, allergies and medical history go into the Gemini prompt with your question, so someone allergic to penicillin isn't given the same answer as everyone else.
+- **Symptom check.** Fixed rules, no AI. Chest pain or trouble breathing is flagged as an emergency first.
+- **Prescription scanner.** Upload a photo and Gemini lists the medicines. If it can't read the photo, it says so.
+- **Medicine guide.** 500 medicines with uses, dosage, side effects and precautions.
+- **Nearby clinics.** Sorted by straight-line distance using the Haversine formula.
+- **Bookings and reminders.** Demo OPD bookings and a daily pill schedule.
+
+## How it works
+
+```
+Browser (HTML, CSS, JavaScript, Web Speech API)
+        |  JSON + JWT
+FastAPI backend
+        |-- SQLAlchemy --> SQLite (or MySQL)
+        |-- rules -------> symptom check
+        |-- httpx -------> Gemini API (chat, prescription photos)
+```
+
+The symptom check stays out of the AI on purpose. A model can phrase the same warning differently each time, and an emergency alert has to be predictable.
+
+## Run it
+
+You need Python 3.10 or newer.
+
 ```bash
-# Navigate to backend folder
-cd aarogyamitra-backend
-
-# Create virtual environment
+git clone https://github.com/sam2005-create/IndicHealth-AI.git
+cd IndicHealth-AI
 python -m venv venv
-
-# Activate virtual environment
-# Windows:
-venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-
-# Install required packages
+venv\Scripts\activate          # Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
+copy .env.example .env         # Linux/macOS: cp .env.example .env
+uvicorn app.main:app --reload
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env`:
+Open http://localhost:8000 and create an account. The API docs are at http://localhost:8000/docs.
+
+Add a Gemini key to `.env` for live chat and prescription scans. Without one, chat falls back to a fixed reply and the scanner tells you it isn't set up. Set `SECRET_KEY` too, or everyone is logged out when the server restarts.
+
+## Tests
+
 ```bash
-cp .env.example .env
-```
-Key settings in `.env`:
-* `DATABASE_URL`: Set to MySQL `mysql+pymysql://user:pass@localhost:3306/db_name` or leave default SQLite `sqlite:///./aarogyamitra.db`.
-* `GEMINI_API_KEY`: Add your Google Gemini API key for live AI answers.
-
-### 3. Run Development Server
-```bash
-uvicorn app.main:app --reload --port 8000
+python run_tests.py
 ```
 
-### 4. Interactive API Documentation
-Open your browser and navigate to:
-* Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
-* ReDoc: [http://localhost:8000/redoc](http://localhost:8000/redoc)
+There are 27 tests. They use a temporary database and a fake Gemini, so they run offline and cost nothing. They cover login, profiles, bookings, reminders, clinic search, the scanner's failure cases and access control, such as one user trying to open another user's reminder.
 
----
+## Security
 
-## 📡 API Endpoints Overview
+- Passwords are hashed with bcrypt, and private routes need a JWT that expires after 24 hours.
+- There is no default JWT secret in the code.
+- Only the origins listed in `CORS_ORIGINS` can call the API from a browser.
+- Server errors are logged, not shown to the user.
+- Text from users and the AI is escaped in chat, scans and reminders.
 
-### Authentication
-* `POST /register` - Register a new user
-* `POST /login` - Authenticate user & receive JWT token
-* `GET /me` - Get current user profile (Protected)
+## Known gaps
 
-### Health Profile
-* `POST /profile` - Create health profile (Protected)
-* `GET /profile` - Get current user's profile (Protected)
-* `PUT /profile` - Update health profile (Protected)
+- The offline chat reply is general fever advice, except for emergency symptoms.
+- The dashboard runs its own copy of the symptom rules and clinic list. The backend versions exist but the page doesn't call them yet.
+- Bookings and reminders are saved, but the page doesn't load them back after a refresh.
+- There is no phone OTP, password reset or login rate limit.
+- The date on the dashboard is fixed text, and some labels call the sample doctors and clinics "verified".
+- Red-flag words are only matched in English.
+- No doctor has reviewed the rules or the medicine data.
 
-### AI Assistant Chat
-* `POST /chat` - Send medical query to Gemini AI (Protected)
-* `GET /chat/history` - Retrieve conversation history (Protected)
+## Team
 
-### Symptom Assessment
-* `POST /symptom-check` - Rule-based symptom check & doctor recommendation
+Group 02, supervised by Prof. S. K. Sabut.
 
-### Medicine Information
-* `GET /medicine/{medicine_name}` - Search medicine usage, dosage, side effects
-* `GET /medicine` - List all 25 pre-seeded medicines
+| Member | Worked on |
+|---|---|
+| Asmita Pal | Backend, database, login, symptom rules |
+| Rupsa Sarkar | Gemini chat, prompts, prescription reading |
+| Shreya Kaushik | Web page, languages, voice |
+| Samarth Srivastava | Testing, security review and fixes, clinic distance search, GitHub |
+
+The first version is in [Shreya's repo](https://github.com/Shreyaaaaaak/IndicHealth-AI). Its commits are kept in this one.
