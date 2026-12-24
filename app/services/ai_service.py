@@ -1,5 +1,6 @@
 import httpx
 from app.config import settings
+from app.services.symptom_service import check_symptoms
 
 SYSTEM_INSTRUCTION = (
     "You are IndicHealth AI, an empathetic rural healthcare assistant. "
@@ -15,11 +16,19 @@ SYSTEM_INSTRUCTION = (
     "Keep bullet points concise and formatted cleanly."
 )
 
-MODELS_PRIORITY = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash-latest"]
+EMERGENCY_REPLY = {
+    "en": "### 🚨 This may be an emergency\nCall 108 or go to the nearest hospital now. Do not wait for an online answer.",
+    "hi": "### 🚨 यह आपातकाल हो सकता है\nतुरंत 108 पर कॉल करें या नजदीकी अस्पताल जाएं।",
+    "bn": "### 🚨 এটি জরুরি অবস্থা হতে পারে\nএখনই 108 নম্বরে ফোন করুন বা নিকটতম হাসপাতালে যান।",
+    "or": "### 🚨 ଏହା ଜରୁରୀକାଳୀନ ହୋଇପାରେ\nତୁରନ୍ତ 108 କୁ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା ନିକଟସ୍ଥ ଡାକ୍ତରଖାନା ଯାଆନ୍ତୁ।",
+}
 
 
 def generate_dynamic_fallback(clean_query: str, health_profile_summary: str, lang_code: str = "en") -> str:
     """Generates a structured 3-section medical response in English, Odia, Hindi, or Bengali."""
+    # Never answer red-flag symptoms with the generic fever advice below
+    if check_symptoms([clean_query])["is_emergency"]:
+        return EMERGENCY_REPLY.get(lang_code, EMERGENCY_REPLY["en"])
     
     if lang_code == "or":
         return (
@@ -99,12 +108,12 @@ async def generate_ai_response(user_message: str, health_profile_summary: str = 
     prompt += f"User Question: {user_message}"
 
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
 
     try:
         async with httpx.AsyncClient(timeout=20.0) as client:
-            for model_name in MODELS_PRIORITY:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            for model_name in settings.gemini_models_list:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
                 try:
                     response = await client.post(url, json=payload, headers=headers)
                     if response.status_code == 200:

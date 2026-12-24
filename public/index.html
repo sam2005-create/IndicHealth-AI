@@ -2866,6 +2866,16 @@
       `).join("");
     }
 
+    // Escape text from users or the AI before it goes into innerHTML
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // Safe string argument for an inline onclick handler
+    function jsArg(value) {
+      return escapeHtml(JSON.stringify(String(value ?? "")));
+    }
+
     function formatChatMarkdown(rawText) {
       if (!rawText) return "";
       let html = String(rawText)
@@ -3172,20 +3182,20 @@
             state.activePrescriptionResult = {
               clinic_title: file.name,
               doctor_name: "Vision AI OCR",
-              confidence_score: d.confidence_score || 0.95,
-              doctor_notes: d.doctor_notes || "Follow post-meal dosing.",
-              extracted_medicines: d.extracted_medicines || SAMPLE_PRESCRIPTIONS.viral_phc.extracted_medicines
+              confidence_label: `Confidence: ${d.confidence_score || "not given"}`,
+              doctor_notes: d.doctor_notes || "No notes found.",
+              extracted_medicines: d.extracted_medicines || []
             };
             renderPrescriptionOutput();
             return;
           }
+          const failed = await res.json();
+          showToast(failed.message || "The prescription could not be read.");
+          return;
         } catch (err) {}
       }
-      state.activePrescriptionResult = {
-        ...SAMPLE_PRESCRIPTIONS.viral_phc,
-        clinic_title: `Scanned Slip: ${file.name}`
-      };
-      renderPrescriptionOutput();
+      // Never show sample medicines as if they came from the user's photo
+      showToast("The prescription could not be read. Please try again.");
     }
 
     function renderPrescriptionOutput() {
@@ -3195,27 +3205,27 @@
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <div>
-            <h3 style="font-size:18px;">${rx.clinic_title}</h3>
+            <h3 style="font-size:18px;">${escapeHtml(rx.clinic_title)}</h3>
             <div style="font-size:12px; color:var(--ink-muted);">${rx.doctor_name}</div>
           </div>
-          <span class="tag-pill">OCR ${Math.round((rx.confidence_score || 0.95) * 100)}%</span>
+          <span class="tag-pill">${escapeHtml(rx.confidence_label || "Sample record")}</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
           ${rx.extracted_medicines.map(m => `
             <div class="accent-task-card teal-bar">
               <div>
-                <div class="task-card-title">${m.medicine_name} (${m.strength})</div>
-                <div class="task-card-sub">${m.dosage} · ${m.frequency} · ${m.timing} (${m.duration})</div>
+                <div class="task-card-title">${escapeHtml(m.medicine_name)} (${escapeHtml(m.strength)})</div>
+                <div class="task-card-sub">${escapeHtml(m.dosage)} · ${escapeHtml(m.frequency)} · ${escapeHtml(m.timing)} (${escapeHtml(m.duration)})</div>
               </div>
-              <span class="tag-pill amber">${m.reminder_time}</span>
+              <span class="tag-pill amber">${escapeHtml(m.reminder_time || "09:00")}</span>
             </div>
           `).join("")}
         </div>
         <div style="background:var(--amber-pastel); padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:14px;">
-          <strong>Notes:</strong> ${rx.doctor_notes}
+          <strong>Notes:</strong> ${escapeHtml(rx.doctor_notes)}
         </div>
         <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-soft btn-sm" onclick="speakText('${rx.clinic_title}. ${rx.doctor_notes.replace(/'/g, "")}')">${t("listen_btn")}</button>
+          <button class="btn btn-soft btn-sm" onclick="speakText(${jsArg(rx.clinic_title + ". " + rx.doctor_notes)})">${t("listen_btn")}</button>
           <button class="btn btn-dark btn-sm" onclick="addExtractedRxToReminders()">+ ${t("nav_reminders")} (${rx.extracted_medicines.length})</button>
         </div>
       `;

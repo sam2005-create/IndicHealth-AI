@@ -1,5 +1,5 @@
 from fastapi import APIRouter, UploadFile, File
-from app.services.vision_service import analyze_prescription_image
+from app.services.vision_service import ScannerUnavailable, analyze_prescription_image
 from app.utils.response import success_response, error_response
 
 router = APIRouter(prefix="/prescription", tags=["Prescription OCR & Vision AI"])
@@ -41,5 +41,8 @@ async def scan_prescription(file: UploadFile = File(...)):
         )
 
     # 3. Process image with Vision AI
-    result = await analyze_prescription_image(image_bytes, mime_type=content_type)
+    try:
+        result = await analyze_prescription_image(image_bytes, mime_type=content_type)
+    except ScannerUnavailable as exc:
+        return error_response(message=str(exc), status_code=503)
     return success_response(data=result)
