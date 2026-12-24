@@ -1252,12 +1252,11 @@
                 <span class="avatar-dot" style="background:#F67E53;">+8</span>
                 <span class="avatar-dot" style="background:#88C9C3;">Rx</span>
               </div>
-              <span class="rating-pill">★ 4.9</span>
             </div>
             <h3 class="bento-title" data-i18n="bento_1_title">Symptom Triage &amp; Clinical Rules</h3>
             <div class="bento-bottom">
               <div class="bento-progress-wrap">
-                <div class="bento-meta" data-i18n="bento_1_meta">8 Clinical Rules · 96% Accuracy</div>
+                <div class="bento-meta" data-i18n="bento_1_meta">8 Clinical Rules</div>
                 <div class="bento-progress-track" style="background:rgba(255,255,255,0.22);">
                   <div class="bento-progress-bar" style="width:88%; background:#FFFFFF;"></div>
                 </div>
@@ -1273,7 +1272,6 @@
                 <span class="avatar-dot" style="background:#653780;">+8</span>
                 <span class="avatar-dot" style="background:#16181E;">MD</span>
               </div>
-              <span class="rating-pill">★ 4.8</span>
             </div>
             <h3 class="bento-title" data-i18n="bento_2_title">Specialist Doctors &amp; Free PHC Slots</h3>
             <div class="bento-bottom">
@@ -1294,7 +1292,6 @@
                 <span class="avatar-dot" style="background:#16181E;">AI</span>
                 <span class="avatar-dot" style="background:#653780;">500+</span>
               </div>
-              <span class="rating-pill">★ 4.9</span>
             </div>
             <h3 class="bento-title" data-i18n="bento_3_title">Prescription OCR &amp; 500+ Medicines</h3>
             <div class="bento-bottom">
@@ -1820,7 +1817,7 @@
         helpline_sub: "Ambulance: 108 · Health: 104",
         dash_activities_heading: "Your Care Pathways Today",
         bento_1_title: "Symptom Triage & Clinical Rules",
-        bento_1_meta: "8 Clinical Rules · 96% Accuracy",
+        bento_1_meta: "8 Clinical Rules",
         bento_2_title: "Specialist Doctors & Free PHC Slots",
         bento_2_meta: "8 Verified Doctors · ₹0 PHC OPD",
         bento_3_title: "Prescription OCR & 500+ Medicines",
@@ -1947,7 +1944,7 @@
         helpline_sub: "ଆମ୍ବୁଲାନ୍ସ: ୧୦୮ · ସ୍ୱାସ୍ଥ୍ୟ: ୧୦୪",
         dash_activities_heading: "ଆଜିର ମୁଖ୍ୟ ସ୍ୱାସ୍ଥ୍ୟ ସେବା",
         bento_1_title: "ଲକ୍ଷଣ ପରୀକ୍ଷା ଓ ପରାମର୍ଶ",
-        bento_1_meta: "୮ଟି କ୍ଲିନିକାଲ୍ ନିୟମ · ୯୬% ସଠିକ୍",
+        bento_1_meta: "୮ଟି କ୍ଲିନିକାଲ୍ ନିୟମ",
         bento_2_title: "ବିଶେଷଜ୍ଞ ଡାକ୍ତର ଓ ମାଗଣା PHC",
         bento_2_meta: "୮ ଜଣ ଡାକ୍ତର · ₹୦ ସରକାରୀ ପରାମର୍ଶ",
         bento_3_title: "ପ୍ରେସକ୍ରିପସନ୍ ସ୍କାନ୍ ଓ ୫୦୦+ ଔଷଧ",
@@ -2074,7 +2071,7 @@
         helpline_sub: "एम्बुलेंस: 108 · स्वास्थ्य: 104",
         dash_activities_heading: "आज की मुख्य स्वास्थ्य सेवाएं",
         bento_1_title: "लक्षण जांच व क्लीनिकल नियम",
-        bento_1_meta: "8 क्लीनिकल नियम · 96% सटीक",
+        bento_1_meta: "8 क्लीनिकल नियम",
         bento_2_title: "विशेषज्ञ डॉक्टर व निःशुल्क PHC",
         bento_2_meta: "8 सत्यापित डॉक्टर · ₹0 सरकारी ओपीडी",
         bento_3_title: "पर्ची स्कैनर व 500+ आवश्यक दवाएं",
@@ -2201,7 +2198,7 @@
         helpline_sub: "অ্যাম্বুলেন্স: ১০৮ · স্বাস্থ্য: ১০৪",
         dash_activities_heading: "আজকের প্রধান স্বাস্থ্য পরিষেবা",
         bento_1_title: "উপসর্গ যাচাই ও ক্লিনিকাল নিয়ম",
-        bento_1_meta: "৮টি ক্লিনিকাল নিয়ম · ৯৬% নির্ভুল",
+        bento_1_meta: "৮টি ক্লিনিকাল নিয়ম",
         bento_2_title: "বিশেষজ্ঞ ডাক্তার ও বিনামূল্যে PHC",
         bento_2_meta: "৮ জন ডাক্তার · ₹০ সরকারি ওপিডি",
         bento_3_title: "প্রেসক্রিপশন স্ক্যান ও ৫০০+ ওষুধ",
@@ -2730,11 +2727,11 @@
 
       box.innerHTML = items.slice(0, 5).map(it => `
         <div class="timeline-row" onclick="switchView('${it.view}')">
-          <div class="timeline-time">${it.time}</div>
+          <div class="timeline-time">${escapeHtml(it.time)}</div>
           <div class="timeline-bar ${it.bar}"></div>
           <div>
-            <div class="timeline-info-sub">${it.sub}</div>
-            <div class="timeline-info-title">${it.title}</div>
+            <div class="timeline-info-sub">${escapeHtml(it.sub)}</div>
+            <div class="timeline-info-title">${escapeHtml(it.title)}</div>
           </div>
         </div>
       `).join("");
@@ -3470,10 +3467,10 @@
           <div class="wide-amber-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
             <div>
               <div style="font-size:11.5px; font-weight:700;">NEXT SCHEDULED DOSE</div>
-              <div style="font-family:var(--font-heading); font-weight:700; font-size:20px;">${due.medicine_name} — ${due.dosage} (${due.reminder_time})</div>
-              <div style="font-size:12.5px;">${due.notes}</div>
+              <div style="font-family:var(--font-heading); font-weight:700; font-size:20px;">${escapeHtml(due.medicine_name)} — ${escapeHtml(due.dosage)} (${escapeHtml(due.reminder_time)})</div>
+              <div style="font-size:12.5px;">${escapeHtml(due.notes)}</div>
             </div>
-            <button class="btn btn-dark btn-sm" onclick="speakText('${due.medicine_name}, ${due.dosage}, ${due.notes}')">${t("listen_btn")}</button>
+            <button class="btn btn-dark btn-sm" onclick="speakText(${jsArg(due.medicine_name + ", " + due.dosage + ", " + due.notes)})">${t("listen_btn")}</button>
           </div>
         `;
       } else banner.innerHTML = "";
@@ -3481,8 +3478,8 @@
       document.getElementById("reminders-list-container").innerHTML = state.reminders.map(r => `
         <div class="accent-task-card teal-bar" style="opacity:${r.is_active ? '1' : '0.5'};">
           <div>
-            <div class="task-card-title">${r.reminder_time} — ${r.medicine_name}</div>
-            <div class="task-card-sub">${r.dosage} · ${r.frequency} · ${r.notes}</div>
+            <div class="task-card-title">${escapeHtml(r.reminder_time)} — ${escapeHtml(r.medicine_name)}</div>
+            <div class="task-card-sub">${escapeHtml(r.dosage)} · ${escapeHtml(r.frequency)} · ${escapeHtml(r.notes)}</div>
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-soft btn-sm" onclick="toggleReminderStatus(${r.id})">${r.is_active ? 'Pause' : 'Resume'}</button>
