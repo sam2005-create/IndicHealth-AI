@@ -1,4 +1,4 @@
-import os
+import secrets
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,7 +12,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./aarogyamitra.db"
 
     # JWT Authentication
-    SECRET_KEY: str = "aarogyamitra_super_secret_jwt_key_2026_change_in_production"
+    # Random per run if not set, so a leaked default can never sign tokens.
+    # Set it in .env to keep users logged in across restarts.
+    SECRET_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 hours
 
@@ -40,3 +42,5 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+if not settings.SECRET_KEY:
+    settings.SECRET_KEY = secrets.token_urlsafe(48)

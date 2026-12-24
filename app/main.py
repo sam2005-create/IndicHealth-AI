@@ -1,3 +1,4 @@
+import logging
 import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,6 +24,7 @@ from app.routes.prescription import router as prescription_router
 from app.routes.reminder import router as reminder_router
 from app.routes.facility import router as facility_router
 
+logger = logging.getLogger(__name__)
 
 # Initialize FastAPI App
 app = FastAPI(
@@ -48,7 +50,7 @@ def startup_event():
 # Configure CORS Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list + ["*"],  # Fallback wildcard for local dev flexibility
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -71,7 +73,8 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
 
 @app.exception_handler(Exception)
 async def general_exception_handler(request: Request, exc: Exception):
-    return error_response(message=f"An unexpected internal error occurred: {str(exc)}", status_code=500)
+    logger.error("Unhandled error on %s", request.url.path, exc_info=exc)
+    return error_response(message="Something went wrong on our side. Please try again.", status_code=500)
 
 
 # API Health Status Endpoint
