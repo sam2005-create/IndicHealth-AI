@@ -2506,7 +2506,7 @@
       activeView: "dashboard",
       lang: "en",
       liveApiMode: true,
-      apiBaseUrl: "http://127.0.0.1:8000",
+      apiBaseUrl: /^(3000|5000|5173|5500)$/.test(window.location.port) ? "http://127.0.0.1:8000" : window.location.origin,
       selectedSymptoms: ["fever", "cough", "headache"],
       medicineCategory: "ALL",
       userLat: 22.7214,
@@ -2866,6 +2866,14 @@
       `).join("");
     }
 
+    // Send the login token so the backend knows whose profile to use
+    function apiHeaders() {
+      const headers = { "Content-Type": "application/json" };
+      const token = localStorage.getItem("aarogya_token");
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+      return headers;
+    }
+
     // Escape text from users or the AI before it goes into innerHTML
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2878,7 +2886,7 @@
 
     function formatChatMarkdown(rawText) {
       if (!rawText) return "";
-      let html = String(rawText)
+      let html = escapeHtml(rawText)
         .replace(/---+/g, '<hr style="margin:12px 0; border:none; border-top:1px solid var(--border-mid);">')
         .replace(/###\s*([^\n]+)/g, '<h4 style="font-family:var(--font-heading); font-size:15.5px; font-weight:700; color:var(--purple-card); margin:12px 0 6px;">$1</h4>')
         .replace(/##\s*([^\n]+)/g, '<h3 style="font-family:var(--font-heading); font-size:16.5px; font-weight:700; color:var(--ink-dark); margin:12px 0 6px;">$1</h3>')
@@ -2902,14 +2910,14 @@
       const box = document.getElementById("chat-messages-box");
       if (!box) return;
       box.innerHTML = state.chatHistory.map(m => {
-        const formattedBody = m.sender === "bot" ? formatChatMarkdown(m.text) : m.text;
+        const formattedBody = m.sender === "bot" ? formatChatMarkdown(m.text) : escapeHtml(m.text);
         const safeSpeech = stripForSpeech(m.text);
         return `
           <div class="chat-bubble ${m.sender === 'user' ? 'user' : 'bot'}" style="max-width:88%;">
             <div style="line-height:1.6;">${formattedBody}</div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:6px; border-top:1px solid rgba(0,0,0,0.05); font-size:11px; opacity:0.8;">
               <span>${m.time}</span>
-              ${m.sender === 'bot' ? `<button class="btn btn-soft btn-sm" style="padding:3px 10px; font-size:11px;" onclick="speakText('${safeSpeech}')">${t("listen_btn")}</button>` : ''}
+              ${m.sender === 'bot' ? `<button class="btn btn-soft btn-sm" style="padding:3px 10px; font-size:11px;" onclick="speakText(${jsArg(safeSpeech)})">${t("listen_btn")}</button>` : ''}
             </div>
           </div>
         `;
@@ -2943,7 +2951,7 @@
           try {
             const res = await fetch(`${base}/chat`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: apiHeaders(),
               body: JSON.stringify({ message: apiPrompt })
             });
             if (res.ok) {
@@ -3119,7 +3127,7 @@
         try {
           await fetch(`${state.apiBaseUrl}/appointments`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: apiHeaders(),
             body: JSON.stringify(newApp)
           });
         } catch (err) {}
@@ -3500,7 +3508,7 @@
         try {
           await fetch(`${state.apiBaseUrl}/reminders`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: apiHeaders(),
             body: JSON.stringify(newRem)
           });
         } catch (err) {}
@@ -3659,8 +3667,14 @@
         try {
           await fetch(`${state.apiBaseUrl}/profile`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(state.activeProfile)
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              age: state.activeProfile.age,
+              gender: state.activeProfile.gender,
+              blood_group: state.activeProfile.blood_group,
+              allergies: state.activeProfile.allergies,
+              medical_history: state.activeProfile.chronic_conditions
+            })
           });
         } catch (err) {}
       }
@@ -3683,7 +3697,7 @@
         return;
       }
       try {
-        const res = await fetch("/me", {
+        const res = await fetch(`${state.apiBaseUrl}/me`, {
           headers: { "Authorization": "Bearer " + token }
         });
         const json = await res.json();
@@ -3699,8 +3713,13 @@
             state.activeProfile.emergency_contact = "+91 " + ph;
             localStorage.setItem("aarogya_user_phone", ph);
           }
-          if (user.profile) {
-            Object.assign(state.activeProfile, user.profile);
+          const profRes = await fetch(`${state.apiBaseUrl}/profile`, { headers: apiHeaders() });
+          if (profRes.ok) {
+            const saved = (await profRes.json()).data;
+            ["age", "gender", "blood_group", "allergies"].forEach(k => {
+              if (saved[k] != null) state.activeProfile[k] = saved[k];
+            });
+            if (saved.medical_history != null) state.activeProfile.chronic_conditions = saved.medical_history;
           }
           renderTopGreeting();
           renderVisualHealthPassport();
