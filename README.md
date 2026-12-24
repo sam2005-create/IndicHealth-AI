@@ -2,7 +2,7 @@
 
 A web health assistant for rural India. You ask a question by typing or speaking, in English, Hindi, Bengali or Odia, and it replies in the same language and can read the answer aloud.
 
-**A team project by Asmita Pal, Rupsa Sarkar, Shreya Kaushik and Samarth Srivastava.** We are building it together as our final-year major project at KIIT (Electronics and Computer Science Engineering). [Who did what](#team)
+**A team project by Asmita Pal, Rupsa Sarkar, Shreya Kaushik and Samarth Srivastava.** We built it together as our 7th-semester project at KIIT (Electronics and Computer Science Engineering). [Who did what](#team)
 
 It is a student prototype, not a medical device. The doctors and clinics in it are sample data, and it does not replace a doctor.
 
