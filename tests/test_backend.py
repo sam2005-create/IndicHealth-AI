@@ -102,11 +102,16 @@ def test_symptom_checker():
 
 def test_medicine_search():
     # Exact search
-    response = client.get("/medicine/Paracetamol")
+    response = client.get("/medicine/Paracetamol 500mg")
     assert response.status_code == 200
     json_data = response.json()
     assert json_data["success"] is True
-    assert json_data["data"]["medicine_name"] == "Paracetamol"
+    assert json_data["data"]["medicine_name"] == "Paracetamol 500mg"
+
+    # Partial name still finds a match
+    partial = client.get("/medicine/paracetamol")
+    assert partial.status_code == 200
+    assert "Paracetamol" in partial.json()["data"]["medicine_name"]
 
     # Case insensitive search
     response_lower = client.get("/medicine/dolo 650")
@@ -181,14 +186,9 @@ def test_prescription_ocr_scanner():
     png_bytes = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\rIDATx\x9cc`\x00\x00\x00\x02\x00\x01H\xaf\xa4q\x00\x00\x00\x00IEND\xaeB`\x82'
     files = {"file": ("test_prescription.png", io.BytesIO(png_bytes), "image/png")}
     response = client.post("/prescription/scan", files=files)
-    assert response.status_code == 200
-    json_data = response.json()
-    assert json_data["success"] is True
-    assert "extracted_medicines" in json_data["data"]
-    assert len(json_data["data"]["extracted_medicines"]) >= 1
-    first_med = json_data["data"]["extracted_medicines"][0]
-    assert "medicine_name" in first_med
-    assert "dosage" in first_med
+    # No Gemini key in tests: the scanner must say so, not make up medicines
+    assert response.status_code == 503
+    assert response.json()["success"] is False
 
     # 2. Test invalid MIME rejection
     text_files = {"file": ("test.txt", io.BytesIO(b"Hello medical world"), "text/plain")}
@@ -279,7 +279,3 @@ def test_nearby_facilities_geo_search():
     single_resp = client.get(f"/facilities/{first_id}")
     assert single_resp.status_code == 200
     assert single_resp.json()["data"]["id"] == first_id
-
-
-
-
